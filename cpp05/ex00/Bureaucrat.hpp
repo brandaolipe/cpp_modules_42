@@ -3,6 +3,7 @@
 
 #include <string>
 #include <iostream>
+#include <exception>
 
 class Bureaucrat
 {
@@ -12,12 +13,28 @@ class Bureaucrat
 	
 	public:
 		Bureaucrat(void);
-		Bureaucrat(std::string name, short nb);
+		Bureaucrat(std::string name, short nb = 150);
 		Bureaucrat(const Bureaucrat& src);
 		Bureaucrat	&operator=(Bureaucrat const &src);
 		~Bureaucrat(void);
-		std::string	getName();
-		short		getGrade();
+		void	incrementGrade();
+		void	decrementGrade();
+		std::string	getName() const;
+		short		getGrade() const;
+
+		class GradeTooHighException : public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
+
+		class GradeTooLowException :public std::exception
+		{
+			public:
+				virtual const char* what() const throw();
+		};
 };
+
+std::ostream	&operator<<(std::ostream &out, const Bureaucrat &b);
 
 #endif
