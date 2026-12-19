@@ -75,6 +75,18 @@ void	Bureaucrat::signForm(AForm &src)
 	}
 }
 
+void	Bureaucrat::executeForm(AForm const & form) const
+{
+	try
+	{
+		form.execute(*this);
+	}
+	catch(const std::exception& e)
+	{
+		std::cerr << e.what() << '\n';
+	}
+}
+
 std::ostream	&operator<<(std::ostream &out, const Bureaucrat &b)
 {
 	out << b.getName() + ", bureaucrat grade " << b.getGrade();
