@@ -2,7 +2,10 @@
 # define SHRUBBERY_HPP
 
 # include <string>
+# include <fstream>
 # include "AForm.hpp"
+
+class Bureaucrat;
 
 class ShrubberyCreationForm : public AForm
 {

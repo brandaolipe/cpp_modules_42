@@ -22,6 +22,7 @@ class Bureaucrat
 		void	incrementGrade();
 		void	decrementGrade();
 		void	signForm(AForm &src);
+		void	executeForm(AForm const & form) const;
 
 		std::string	getName() const;
 		short		getGrade() const;
